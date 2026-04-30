@@ -66,11 +66,20 @@ export default function AppsPage() {
                   <td className="p-4 font-medium">{app.name}</td>
                   <td className="p-4">{app.publisher}</td>
                   <td className="p-4">{app.users}</td>
-                  <td className="p-4"> 
-                    <Badge variant={getRiskVariant(app.risk)}>
-                        {app.risk}
-                        </Badge>
-                        </td>
+                  <td className="p-4">
+  <Badge
+    variant="outline"
+    className={
+      app.risk === "High"
+        ? "bg-red-500/10 text-red-600 border-red-500/20"
+        : app.risk === "Medium"
+        ? "bg-yellow-500/10 text-yellow-600 border-yellow-500/20"
+        : "bg-green-500/10 text-green-600 border-green-500/20"
+    }
+  >
+    {app.risk}
+  </Badge>
+</td>
                 </tr>
               ))}
             </tbody>
