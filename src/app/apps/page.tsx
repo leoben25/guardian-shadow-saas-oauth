@@ -1,4 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 
 const apps = [
   {
@@ -19,7 +20,20 @@ const apps = [
     users: 50,
     risk: "Low",
   },
+  
 ];
+function getRiskVariant(risk: string) {
+  switch (risk) {
+    case "High":
+      return "destructive";
+    case "Medium":
+      return "secondary";
+    case "Low":
+      return "outline";
+    default:
+      return "outline";
+  }
+}
 
 export default function AppsPage() {
   return (
@@ -52,7 +66,11 @@ export default function AppsPage() {
                   <td className="p-4 font-medium">{app.name}</td>
                   <td className="p-4">{app.publisher}</td>
                   <td className="p-4">{app.users}</td>
-                  <td className="p-4">{app.risk}</td>
+                  <td className="p-4"> 
+                    <Badge variant={getRiskVariant(app.risk)}>
+                        {app.risk}
+                        </Badge>
+                        </td>
                 </tr>
               ))}
             </tbody>
