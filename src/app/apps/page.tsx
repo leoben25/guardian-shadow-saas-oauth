@@ -7,21 +7,27 @@ const apps = [
     publisher: "Slack Inc.",
     users: 32,
     risk: "High",
+    verified: false,
+    scopes: ["read_messages", "write_messages", "access_files"],
   },
   {
     name: "Notion AI",
     publisher: "Notion Labs",
     users: 15,
     risk: "Medium",
+    verified: true,
+    scopes: ["read_docs", "write_docs"],
   },
   {
     name: "Google Drive Sync",
     publisher: "Google",
     users: 50,
     risk: "Low",
+    verified: true,
+    scopes: ["read_drive"],
   },
-  
 ];
+
 function getRiskVariant(risk: string) {
   switch (risk) {
     case "High":
@@ -53,6 +59,8 @@ export default function AppsPage() {
           <table className="w-full text-sm">
             <thead className="border-b bg-muted/50">
               <tr>
+                <th className="text-left p-4">Verified</th>
+                <th className="text-left p-4">Scopes</th>
                 <th className="text-left p-4">App</th>
                 <th className="text-left p-4">Publisher</th>
                 <th className="text-left p-4">Users</th>
@@ -67,19 +75,42 @@ export default function AppsPage() {
                   <td className="p-4">{app.publisher}</td>
                   <td className="p-4">{app.users}</td>
                   <td className="p-4">
-  <Badge
-    variant="outline"
-    className={
-      app.risk === "High"
-        ? "bg-red-500/10 text-red-600 border-red-500/20"
-        : app.risk === "Medium"
-        ? "bg-yellow-500/10 text-yellow-600 border-yellow-500/20"
-        : "bg-green-500/10 text-green-600 border-green-500/20"
-    }
-  >
-    {app.risk}
-  </Badge>
-</td>
+                    <Badge 
+                    variant="outline"
+                        className={
+                            app.risk === "High"
+                            ? "bg-red-500/10 text-red-600 border-red-500/20"
+                            : app.risk === "Medium" 
+                            ? "bg-yellow-500/10 text-yellow-600 border-yellow-500/20"
+                            : "bg-green-500/10 text-green-600 border-green-500/20"
+                        }
+                    >
+                    {app.risk}
+                    </Badge>
+                </td>
+                <td className="p-4">
+                    <span
+                        className={
+                            app.verified
+                            ? "text-green-600 font-medium"
+                            : "text-red-600 font-medium"
+                        }
+                    >
+                        {app.verified ? "Verified" : "Unverified"}
+                    </span>
+                </td>
+                <td className="p-4">
+                    <div className="flex flex-wrap gap-1">
+                        {app.scopes.map((scope, i) => (
+                            <span
+                                key={i}
+                                className="text-xs bg-muted px-2 py-1 rounded"
+                            >
+                                {scope}
+                            </span>
+                        ))}
+                    </div>
+                </td>
                 </tr>
               ))}
             </tbody>
